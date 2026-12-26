@@ -1,0 +1,21 @@
+name: Build Dotreal
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ocornut/imgui
+          ref: v1.92.0
+          path: imgui
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Compile
+        shell: cmd
+        run: cl /EHsc /O2 /MT /utf-8 /Iimgui /Iimgui\backends main.cpp imgui\imgui*.cpp imgui\backends\imgui_impl_win32.cpp imgui\backends\imgui_impl_dx11.cpp /Fe:Dotreal.exe d3d11.lib user32.lib shell32.lib winhttp.lib /link /SUBSYSTEM:WINDOWS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dotreal
+          path: Dotreal.exe
+          
